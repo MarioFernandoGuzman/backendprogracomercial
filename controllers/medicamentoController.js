@@ -1,5 +1,11 @@
 const { Medicamento, Presentacion, Lote } = require('../models');
 
+/**
+ * Obtiene todos los medicamentos activos incluyendo su presentación.
+ * @param {Object} req - Petición HTTP
+ * @param {Object} res - Respuesta HTTP
+ * @returns {Object} JSON con lista de medicamentos
+ */
 const getAll = async (req, res) => {
   try {
     const data = await Medicamento.findAll({
@@ -12,6 +18,12 @@ const getAll = async (req, res) => {
   }
 };
 
+/**
+ * Obtiene un medicamento por ID incluyendo su presentación y lotes asociados.
+ * @param {Object} req - Petición HTTP (req.params.id)
+ * @param {Object} res - Respuesta HTTP
+ * @returns {Object} JSON con el medicamento encontrado
+ */
 const getById = async (req, res) => {
   try {
     const data = await Medicamento.findByPk(req.params.id, {
@@ -27,6 +39,12 @@ const getById = async (req, res) => {
   }
 };
 
+/**
+ * Crea un nuevo registro de medicamento.
+ * @param {Object} req - Petición HTTP con el body del medicamento
+ * @param {Object} res - Respuesta HTTP
+ * @returns {Object} JSON con el medicamento creado
+ */
 const create = async (req, res) => {
   try {
     const data = await Medicamento.create(req.body);
@@ -36,6 +54,12 @@ const create = async (req, res) => {
   }
 };
 
+/**
+ * Actualiza los datos de un medicamento existente.
+ * @param {Object} req - Petición HTTP
+ * @param {Object} res - Respuesta HTTP
+ * @returns {Object} JSON con confirmación
+ */
 const update = async (req, res) => {
   try {
     const data = await Medicamento.findByPk(req.params.id);
@@ -47,6 +71,12 @@ const update = async (req, res) => {
   }
 };
 
+/**
+ * Da de baja (soft delete) un medicamento.
+ * @param {Object} req - Petición HTTP
+ * @param {Object} res - Respuesta HTTP
+ * @returns {Object} JSON con confirmación
+ */
 const remove = async (req, res) => {
   try {
     const data = await Medicamento.findByPk(req.params.id);

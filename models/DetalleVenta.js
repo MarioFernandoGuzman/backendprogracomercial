@@ -24,6 +24,9 @@ const DetalleVenta = sequelize.define('DetalleVenta', {
   },
   id_venta: {
     type: DataTypes.INTEGER
+  },
+  id_lote: {
+    type: DataTypes.INTEGER
   }
 }, {
   tableName: 'detalle_venta',

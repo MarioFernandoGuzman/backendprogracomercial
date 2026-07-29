@@ -15,6 +15,8 @@ const DetalleCompra = require('./DetalleCompra');
 const Venta = require('./Venta');
 const DetalleVenta = require('./DetalleVenta');
 const DetalleMetodoPago = require('./DetalleMetodoPago');
+const Permiso = require('./Permiso');
+const RolPermiso = require('./RolPermiso');
 
 // =====================================================
 // Associations
@@ -64,6 +66,10 @@ DetalleVenta.belongsTo(Venta, { foreignKey: 'id_venta', as: 'venta' });
 Medicamento.hasMany(DetalleVenta, { foreignKey: 'id_medicamento', as: 'detallesVenta' });
 DetalleVenta.belongsTo(Medicamento, { foreignKey: 'id_medicamento', as: 'medicamento' });
 
+// Lote -> DetalleVenta
+Lote.hasMany(DetalleVenta, { foreignKey: 'id_lote', as: 'detallesVenta' });
+DetalleVenta.belongsTo(Lote, { foreignKey: 'id_lote', as: 'lote' });
+
 // Venta -> DetalleMetodoPago
 Venta.hasMany(DetalleMetodoPago, { foreignKey: 'id_venta', as: 'metodosPago' });
 DetalleMetodoPago.belongsTo(Venta, { foreignKey: 'id_venta', as: 'venta' });
@@ -71,6 +77,18 @@ DetalleMetodoPago.belongsTo(Venta, { foreignKey: 'id_venta', as: 'venta' });
 // MetodoPago -> DetalleMetodoPago
 MetodoPago.hasMany(DetalleMetodoPago, { foreignKey: 'id_metodo_pago', as: 'detalles' });
 DetalleMetodoPago.belongsTo(MetodoPago, { foreignKey: 'id_metodo_pago', as: 'metodoPago' });
+
+// =====================================================
+// Permisos Associations
+// =====================================================
+
+// Rol -> RolPermiso
+Rol.hasMany(RolPermiso, { foreignKey: 'id_rol', as: 'rolPermisos' });
+RolPermiso.belongsTo(Rol, { foreignKey: 'id_rol', as: 'rol' });
+
+// Permiso -> RolPermiso
+Permiso.hasMany(RolPermiso, { foreignKey: 'id_permiso', as: 'rolPermisos' });
+RolPermiso.belongsTo(Permiso, { foreignKey: 'id_permiso', as: 'permiso' });
 
 module.exports = {
   sequelize,
@@ -87,5 +105,7 @@ module.exports = {
   DetalleCompra,
   Venta,
   DetalleVenta,
-  DetalleMetodoPago
+  DetalleMetodoPago,
+  Permiso,
+  RolPermiso
 };

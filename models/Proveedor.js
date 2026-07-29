@@ -26,6 +26,10 @@ const Proveedor = sequelize.define('Proveedor', {
   },
   id_casa_medica: {
     type: DataTypes.INTEGER
+  },
+  total_adquirido_proveedor: {
+    type: DataTypes.DECIMAL(10, 2),
+    defaultValue: 0.00
   }
 }, {
   tableName: 'proveedor',
